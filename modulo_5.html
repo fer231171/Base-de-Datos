@@ -1,0 +1,50 @@
+<h2>Módulo 5: Modificación de Datos y Autoevaluación Final de SQL</h2>
+<h3>1. <code>UPDATE</code>: Modificar registros existentes</h3>
+<p>El comando <code>UPDATE</code> se utiliza para modificar los valores de las columnas en una o más filas de una tabla. Es <strong>crucial</strong> usar la cláusula <code>WHERE</code> para especificar qué registros actualizar.</p>
+<p class="warning"><strong>¡Cuidado!</strong> Si omites la cláusula <code>WHERE</code>, <code>UPDATE</code> modificará <strong>todos</strong> los registros de la tabla.</p>
+<pre><code>-- Actualizar el email de un alumno específico
+UPDATE Alumnos
+SET Email = 'juan.perez.nuevo@email.com'
+WHERE ID_Alumno = 1;
+
+-- Aumentar en 1 los créditos de una materia
+UPDATE Materias
+SET Creditos = Creditos + 1
+WHERE Nombre_Materia = 'Historia';</code></pre>
+
+<h3>2. <code>DELETE</code>: Eliminar registros existentes</h3>
+<p>El comando <code>DELETE</code> se utiliza para eliminar una o más filas de una tabla. Al igual que con UPDATE, el uso de <code>WHERE</code> es fundamental.</p>
+<p class="warning"><strong>¡Cuidado!</strong> Si omites la cláusula <code>WHERE</code>, <code>DELETE</code> eliminará <strong>todos</strong> los registros de la tabla.</p>
+<pre><code>-- Eliminar una nota específica
+DELETE FROM Notas WHERE ID_Nota = 5;
+
+-- Eliminar un alumno (¡cuidado con las claves foráneas!)
+-- Esto podría fallar si el alumno tiene notas y la restricción es RESTRICT.
+DELETE FROM Alumnos WHERE ID_Alumno = 3;</code></pre>
+
+<h3>Ejercicios Prácticos Resueltos</h3>
+<p>A continuación se presentan los ejercicios prácticos del cuadernillo con sus soluciones para que puedas repasar.</p>
+<h4>Ejercicio 1: Creación e Inserción</h4>
+<p><strong>Consigna:</strong> Crear una tabla `Cursos` e insertar 3 cursos nuevos.</p>
+<pre><code>CREATE TABLE Cursos (
+    ID_Curso INT PRIMARY KEY AUTO_INCREMENT,
+    Nombre_Curso VARCHAR(100) NOT NULL UNIQUE,
+    ID_Docente INT NOT NULL,
+    Duracion_Semanas INT,
+    FOREIGN KEY (ID_Docente) REFERENCES Docentes(ID_Docente)
+);
+
+INSERT INTO Cursos (Nombre_Curso, ID_Docente, Duracion_Semanas) VALUES
+('Introducción a Bases de Datos', 3, 10),
+('Algoritmos y Estructuras de Datos', 1, 12),
+('Desarrollo Web Frontend', 2, 8);</code></pre>
+
+<h4>Ejercicio 2: Consultas Simples</h4>
+<p><strong>Consigna:</strong> Listar emails de alumnos, encontrar materias de 5 créditos y listar docentes ordenados.</p>
+<pre><code>-- 1.
+SELECT Nombre, Email FROM Alumnos;
+-- 2.
+SELECT * FROM Materias WHERE Creditos = 5;
+-- 3.
+SELECT Nombre, Apellido FROM Docentes ORDER BY Apellido ASC;</code></pre>
+<button class="quiz-start-btn" data-module-index="4">Iniciar Test Final de SQL</button>

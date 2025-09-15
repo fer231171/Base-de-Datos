@@ -1,0 +1,59 @@
+<h2>Módulo 7: Operaciones en MongoDB</h2>
+<h3>Ejemplo Práctico: Tienda Online</h3>
+<p>Para nuestro ejemplo práctico de NoSQL, usaremos MongoDB. Imaginemos que estamos construyendo la base de datos para una <strong>Tienda Online</strong>. MongoDB almacena datos en documentos JSON (o BSON) y los agrupa en <strong>colecciones</strong>.</p>
+<p>Nuestras colecciones serán:</p>
+<ul>
+    <li><code>usuarios</code>: Almacena información sobre los clientes.</li>
+    <li><code>productos</code>: Contiene detalles de los artículos a la venta.</li>
+    <li><code>pedidos</code>: Registra las órdenes de compra realizadas.</li>
+</ul>
+
+<h3>Operaciones Básicas con MongoDB</h3>
+<p>Para interactuar con MongoDB, se utiliza la <code>mongo</code> shell o un cliente gráfico. Los comandos se basan en JavaScript.</p>
+
+<h4>1. Conectarse y Crear una Base de Datos</h4>
+<pre><code>use tienda_online;</code></pre>
+
+<h4>2. Insertar Documentos</h4>
+<p>Con <code>insertOne()</code> para un solo documento, o <code>insertMany()</code> para múltiples.</p>
+<pre><code>// Insertar un usuario
+db.usuarios.insertOne({
+    nombre: "María",
+    apellido: "Gómez",
+    email: "maria.gomez@example.com",
+    fecha_registro: new Date()
+});
+
+// Insertar varios productos
+db.productos.insertMany([
+    { nombre: "Teclado Mecánico", precio: 120.00, categoria: "electronica" },
+    { nombre: "Libro: El Señor de los Anillos", precio: 25.50, categoria: "libros" }
+]);</code></pre>
+
+<h4>3. Consultar Documentos con <code>find()</code></h4>
+<p><code>find({})</code> recupera todos los documentos. Podemos añadir un objeto de consulta para filtrar.</p>
+<pre><code>// Buscar todos los usuarios
+db.usuarios.find({});
+
+// Buscar productos con precio menor a 50
+db.productos.find({ precio: { $lt: 50 } });
+
+// Buscar usuarios de la ciudad de "Springfield"
+db.usuarios.find({ "direccion.ciudad": "Springfield" });</code></pre>
+
+<h4>4. Actualizar Documentos</h4>
+<p>Con <code>updateOne()</code> o <code>updateMany()</code>. Se usa el operador <code>$set</code> para especificar los campos a cambiar.</p>
+<pre><code>// Actualizar el stock de un producto
+db.productos.updateOne(
+    { nombre: "Laptop Gamer" },
+    { $set: { stock: 8, disponible: false } }
+);</code></pre>
+
+<h4>5. Eliminar Documentos</h4>
+<p>Con <code>deleteOne()</code> o <code>deleteMany()</code>.</p>
+<pre><code>// Eliminar un usuario por su email
+db.usuarios.deleteOne({ email: "juan.perez@example.com" });
+
+// Eliminar todos los productos sin stock
+db.productos.deleteMany({ stock: 0 });</code></pre>
+<button class="quiz-start-btn" data-module-index="6">Iniciar Test Final del Curso</button>

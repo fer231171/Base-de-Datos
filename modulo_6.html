@@ -1,0 +1,55 @@
+<h2>Módulo 6: Fundamentos de Bases de Datos NoSQL</h2>
+<h3>¿Qué es NoSQL?</h3>
+<p>El término <strong>NoSQL</strong> (originalmente "Not Only SQL") se refiere a una amplia clase de sistemas de gestión de bases de datos que difieren del modelo relacional tradicional. Ofrecen mecanismos para el almacenamiento y la recuperación de datos que se modelan de formas distintas a las tablas de las bases de datos relacionales.</p>
+<p>Surgieron como respuesta a las limitaciones de las bases de datos relacionales para manejar grandes volúmenes de datos no estructurados o semiestructurados y para satisfacer las demandas de escalabilidad de las aplicaciones web modernas.</p>
+
+<h3>Diferencias Clave con Relacionales (SQL)</h3>
+<table class="comparison-table">
+    <thead>
+        <tr>
+            <th>Característica</th>
+            <th>Bases de Datos Relacionales (SQL)</th>
+            <th>Bases de Datos NoSQL</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Modelo de Datos</strong></td>
+            <td>Tabular (filas y columnas), esquema fijo.</td>
+            <td>Variado (documento, clave-valor, etc.), esquema flexible.</td>
+        </tr>
+        <tr>
+            <td><strong>Escalabilidad</strong></td>
+            <td>Principalmente vertical (mejorar un solo servidor).</td>
+            <td>Principalmente horizontal (añadir más servidores).</td>
+        </tr>
+        <tr>
+            <td><strong>Transacciones</strong></td>
+            <td>Fuerte consistencia (ACID).</td>
+            <td>Consistencia eventual (BASE).</td>
+        </tr>
+        <tr>
+            <td><strong>Estructura de Datos</strong></td>
+            <td>Rígida, requiere un diseño cuidadoso del esquema.</td>
+            <td>Flexible, permite almacenar datos sin una estructura predefinida.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Tipos de Bases de Datos NoSQL</h3>
+<h4>1. Bases de Datos Documentales</h4>
+<p><strong>Concepto:</strong> Almacenan datos en documentos semiestructurados, típicamente en formatos como JSON o BSON. Cada documento es una unidad autocontenida y puede tener una estructura diferente.</p>
+<p><strong>Ejemplos:</strong> MongoDB, Couchbase.</p>
+
+<h4>2. Bases de Datos Clave-Valor (Key-Value)</h4>
+<p><strong>Concepto:</strong> Es el tipo más simple. Almacenan datos como una colección de pares clave-valor. La base de datos no conoce la estructura del valor.</p>
+<p><strong>Ejemplos:</strong> Redis, Amazon DynamoDB.</p>
+
+<h4>3. Bases de Datos Columnares (Wide-Column)</h4>
+<p><strong>Concepto:</strong> Almacenan datos en familias de columnas en lugar de filas. Es muy eficiente para consultar solo ciertas columnas de un gran volumen de datos.</p>
+<p><strong>Ejemplos:</strong> Apache Cassandra, HBase.</p>
+
+<h4>4. Bases de Datos de Grafos (Graph)</h4>
+<p><strong>Concepto:</strong> Almacenan datos en una estructura de grafo, con nodos y bordes (relaciones). Ideales para modelar relaciones complejas.</p>
+<p><strong>Ejemplos:</strong> Neo4j, Amazon Neptune.</p>
+<button class="quiz-start-btn" data-module-index="5">Iniciar Test del Módulo 6</button>

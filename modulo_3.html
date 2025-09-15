@@ -1,0 +1,43 @@
+<h2>Módulo 3: Consultas Básicas en SQL</h2>
+<h3>1. <code>SELECT</code> y <code>FROM</code>: Seleccionar columnas</h3>
+<p>El corazón de la interacción con una base de datos es la consulta de datos. El comando principal para esto es <code>SELECT</code>, que se usa junto con <code>FROM</code> para especificar la tabla.</p>
+<h4>Seleccionar todas las columnas</h4>
+<p>Para seleccionar todos los datos de una tabla, usamos el asterisco (<code>*</code>).</p>
+<pre><code>SELECT * FROM Alumnos;</code></pre>
+<h4>Seleccionar columnas específicas</h4>
+<p>Para ser más eficiente, puedes seleccionar solo las columnas que necesitas.</p>
+<pre><code>SELECT Nombre, Apellido FROM Docentes;</code></pre>
+
+<h3>2. <code>WHERE</code>: Filtrar registros</h3>
+<p>El comando <code>WHERE</code> se utiliza para extraer solo aquellos registros que cumplen una condición especificada.</p>
+<pre><code>SELECT * FROM Materias WHERE Creditos > 4;</code></pre>
+<h4>Operadores comunes en <code>WHERE</code></h4>
+<ul>
+    <li><code>=</code> (Igual a)</li>
+    <li><code>!=</code> o <code>&lt;></code> (Diferente de)</li>
+    <li><code>></code> (Mayor que), <code>&lt;</code> (Menor que)</li>
+    <li><code>>=</code> (Mayor o igual que), <code>&lt;=</code> (Menor o igual que)</li>
+    <li><code>BETWEEN</code>: Para filtrar dentro de un rango inclusivo.</li>
+    <li><code>LIKE</code>: Para buscar un patrón en texto (ej: <code>'M%'</code> para nombres que empiezan con M).</li>
+    <li><code>IN</code>: Para especificar múltiples valores posibles para una columna.</li>
+</ul>
+<h4>Combinando condiciones con <code>AND</code>, <code>OR</code>, <code>NOT</code></h4>
+<pre><code>-- Materias con 5 créditos O cuyo nombre es 'Historia'
+SELECT * FROM Materias WHERE Creditos = 5 OR Nombre_Materia = 'Historia';</code></pre>
+
+<h3>3. <code>ORDER BY</code>: Ordenar los resultados</h3>
+<p>Se utiliza para ordenar el conjunto de resultados en orden ascendente (<code>ASC</code>, por defecto) o descendente (<code>DESC</code>).</p>
+<pre><code>-- Alumnos ordenados por apellido (ascendente)
+SELECT Nombre, Apellido FROM Alumnos ORDER BY Apellido ASC;
+
+-- Notas ordenadas por calificación (descendente)
+SELECT * FROM Notas ORDER BY Calificacion DESC;</code></pre>
+
+<h3>4. <code>LIMIT</code>: Limitar el número de resultados</h3>
+<p>El comando <code>LIMIT</code> se utiliza para restringir el número de filas devueltas. Es muy útil para paginación o para obtener los "top N" resultados.</p>
+<pre><code>-- Los 2 alumnos más jóvenes (ordenados por fecha de nacimiento descendente)
+SELECT Nombre, Apellido, Fecha_Nacimiento
+FROM Alumnos
+ORDER BY Fecha_Nacimiento DESC
+LIMIT 2;</code></pre>
+<button class="quiz-start-btn" data-module-index="2">Iniciar Test del Módulo 3</button>

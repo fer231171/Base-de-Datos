@@ -1,0 +1,194 @@
+:root {
+    --primary-accent: #007aff;
+    --primary-text: #f5f5f7;
+    --secondary-text: #8d8d92;
+    --bg-dark: #131313;
+    --bg-light: #1c1c1e;
+    --bg-panel: #2c2c2e;
+    --border-color: #3a3a3c;
+    --success: #34c759;
+    --error: #ff3b30;
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--primary-text);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Vista del Menú --- */
+
+#menu-view {
+    padding: 50px;
+    text-align: center;
+}
+
+#menu-header h1 {
+    font-size: 3.5em;
+    font-weight: 900;
+    margin: 0;
+}
+
+#menu-header p {
+    font-size: 1.5em;
+    color: var(--secondary-text);
+    margin-top: 10px;
+    margin-bottom: 50px;
+}
+
+.course-info {
+    font-size: 1em;
+    color: var(--secondary-text);
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+#module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.module-panel {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.module-panel:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-accent);
+}
+
+.panel-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.panel-header .module-number {
+    color: var(--primary-accent);
+    font-weight: 700;
+    font-size: 0.9em;
+    display: block;
+}
+
+.panel-header .module-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 5px 0 0;
+}
+
+.panel-description {
+    font-size: 1em;
+    line-height: 1.6;
+    color: var(--secondary-text);
+}
+
+/* --- Vista del Curso --- */
+
+#course-view {
+    padding: 40px;
+}
+
+#course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#back-to-menu-btn {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--primary-text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#back-to-menu-btn:hover {
+    background-color: var(--bg-panel);
+}
+
+#progress-container {
+    width: 250px;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 8px;
+    background-color: var(--primary-accent);
+    border-radius: 4px;
+    transition: width 0.5s ease-in-out;
+}
+
+#progress-text {
+    margin: 5px 0 0;
+    font-size: 0.8em;
+    color: var(--secondary-text);
+    text-align: right;
+}
+
+#main-content {
+    background: var(--bg-light);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid var(--border-color);
+}
+
+/* Estilos de contenido y quiz (reutilizados y ajustados) */
+#content-area h2 { font-size: 2.5em; font-weight: 900; border-bottom: 2px solid var(--primary-accent); padding-bottom: 10px; margin-bottom: 20px; }
+#content-area h3 { font-size: 1.8em; color: var(--primary-text); margin-top: 40px; }
+#content-area p, #content-area ul { font-size: 1.1em; line-height: 1.7; color: var(--secondary-text); }
+#content-area code { font-family: var(--font-mono); background-color: var(--bg-panel); color: #ffcc00; padding: 3px 6px; border-radius: 4px; font-size: 0.9em; }
+#content-area pre { font-family: var(--font-mono); background-color: #111; padding: 20px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border-color); }
+.comparison-table { width: 100%; border-collapse: collapse; margin: 25px 0; table-layout: fixed; }
+.comparison-table th, .comparison-table td { border: 1px solid var(--border-color); padding: 12px; text-align: left; word-wrap: break-word; }
+.comparison-table th { background-color: var(--bg-panel); }
+#pagination { display: flex; justify-content: flex-end; padding-top: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); }
+#pagination button { background-color: var(--primary-accent); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 1em; font-weight: 700; transition: transform 0.2s; }
+#pagination button:hover { transform: scale(1.05); }
+#pagination button:disabled { background-color: var(--bg-panel); cursor: not-allowed; transform: none; }
+.quiz-start-btn { display: block; margin: 40px auto; padding: 15px 30px; font-size: 1.2em; background-color: var(--success); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; transition: transform 0.2s; }
+.quiz-start-btn:hover { transform: scale(1.05); }
+.question { background-color: var(--bg-panel); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+.question p { font-size: 1.2em; font-weight: 700; }
+.options label { display: block; margin: 10px 0; padding: 15px; background-color: var(--bg-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; border: 1px solid var(--border-color); }
+.options label:hover { background-color: var(--bg-lighter); border-color: var(--primary-accent); }
+.options input { margin-right: 15px; }
+#quiz-feedback { margin-top: 20px; padding: 20px; border-radius: 8px; }
+#quiz-feedback h3 { margin-top: 0; }
+.correct { background-color: rgba(52, 199, 89, 0.2); color: var(--success); padding: 15px; border-radius: 8px; }
+.incorrect { background-color: rgba(255, 59, 48, 0.2); color: var(--error); padding: 15px; border-radius: 8px; }
+.error-list { list-style-type: none; padding: 0; margin-top: 20px; }
+.error-list li { background-color: var(--bg-panel); padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid var(--error); }
+.error-list strong { color: var(--primary-text); }
+.error-list em { color: var(--secondary-text); }
+.incorrect-answer { color: var(--error); font-weight: bold; }
+.correct-answer { color: var(--success); font-weight: bold; }

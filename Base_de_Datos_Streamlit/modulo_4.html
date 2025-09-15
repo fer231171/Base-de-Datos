@@ -1,0 +1,53 @@
+<h2>Módulo 4: Consultas Avanzadas con SQL</h2>
+<h3>1. <code>JOIN</code>: Combinar datos de múltiples tablas</h3>
+<p>Los <code>JOIN</code> son fundamentales en bases de datos relacionales. Permiten combinar filas de dos o más tablas basándose en una columna relacionada entre ellas.</p>
+<h4><code>INNER JOIN</code></h4>
+<p>Devuelve solo las filas cuando hay una coincidencia en ambas tablas. Es el tipo de JOIN más común.</p>
+<pre><code>-- Listar el nombre del alumno y el nombre de la materia de cada nota
+SELECT
+    A.Nombre AS Nombre_Alumno,
+    M.Nombre_Materia,
+    N.Calificacion
+FROM Notas AS N
+INNER JOIN Alumnos AS A ON N.ID_Alumno = A.ID_Alumno
+INNER JOIN Materias AS M ON N.ID_Materia = M.ID_Materia;</code></pre>
+
+<h4><code>LEFT JOIN</code></h4>
+<p>Devuelve <strong>todas</strong> las filas de la tabla izquierda (la primera mencionada) y las filas coincidentes de la tabla derecha. Si no hay coincidencia, las columnas de la tabla derecha aparecerán como <code>NULL</code>.</p>
+<pre><code>-- Listar todos los alumnos y, si tienen notas, sus calificaciones
+SELECT
+    A.Nombre,
+    A.Apellido,
+    N.Calificacion
+FROM Alumnos AS A
+LEFT JOIN Notas AS N ON A.ID_Alumno = N.ID_Alumno;</code></pre>
+
+<h3>2. Funciones de Agregación y <code>GROUP BY</code></h3>
+<p>Las funciones de agregación realizan un cálculo en un conjunto de filas y devuelven un único valor de resumen. Se usan comúnmente con la cláusula <code>GROUP BY</code>.</p>
+<ul>
+    <li><code>COUNT()</code>: Cuenta el número de filas.</li>
+    <li><code>AVG()</code>: Calcula el promedio de un conjunto de valores.</li>
+    <li><code>MAX()</code> / <code>MIN()</code>: Encuentran el valor máximo o mínimo.</li>
+    <li><code>SUM()</code>: Calcula la suma de un conjunto de valores.</li>
+</ul>
+<p>La cláusula <code>GROUP BY</code> agrupa filas que tienen los mismos valores en columnas especificadas en grupos de resumen.</p>
+<pre><code>-- Contar cuántas notas ha registrado cada docente
+SELECT
+    D.Nombre,
+    D.Apellido,
+    COUNT(N.ID_Nota) AS Numero_De_Notas
+FROM Docentes AS D
+LEFT JOIN Notas AS N ON D.ID_Docente = N.ID_Docente
+GROUP BY D.ID_Docente, D.Nombre, D.Apellido;</code></pre>
+
+<h3>3. <code>HAVING</code>: Filtrar grupos</h3>
+<p>Mientras que <code>WHERE</code> filtra filas individuales, <code>HAVING</code> filtra grupos de filas después de que se han aplicado las funciones de agregación y <code>GROUP BY</code>.</p>
+<pre><code>-- Materias cuyo promedio de calificación es mayor a 8.00
+SELECT
+    M.Nombre_Materia,
+    AVG(N.Calificacion) AS Promedio
+FROM Materias AS M
+JOIN Notas AS N ON M.ID_Materia = N.ID_Materia
+GROUP BY M.Nombre_Materia
+HAVING AVG(N.Calificacion) > 8.00;</code></pre>
+<button class="quiz-start-btn" data-module-index="3">Iniciar Test del Módulo 4</button>

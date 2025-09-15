@@ -1,0 +1,67 @@
+<h2>Módulo 2: Creación y Manipulación de Datos con SQL (Versión SQLite)</h2>
+<p><strong>Nota:</strong> Este código ha sido adaptado para ser compatible con SQLite.</p>
+
+<h3>Creación de Tablas en SQLite</h3>
+<p>En SQLite, no se usan los comandos <code>CREATE DATABASE</code> o <code>USE</code>. La base de datos es un único archivo al que te conectas directamente. La creación de tablas se hace de forma similar, pero con algunas diferencias en los tipos de datos y la auto-generación de IDs.</p>
+<p>La sintaxis <code>INTEGER PRIMARY KEY</code> en SQLite crea un alias para el <code>rowid</code> interno, que es la forma más eficiente de tener un ID numérico que se auto-incrementa.</p>
+
+<h4>Tabla Alumnos</h4>
+<pre><code>CREATE TABLE Alumnos (
+    ID_Alumno INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nombre TEXT NOT NULL,
+    Apellido TEXT NOT NULL,
+    Fecha_Nacimiento TEXT,
+    Email TEXT UNIQUE
+);</code></pre>
+
+<h4>Tabla Materias</h4>
+<pre><code>CREATE TABLE Materias (
+    ID_Materia INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nombre_Materia TEXT NOT NULL UNIQUE,
+    Creditos INTEGER
+);</code></pre>
+
+<h4>Tabla Docentes</h4>
+<pre><code>CREATE TABLE Docentes (
+    ID_Docente INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nombre TEXT NOT NULL,
+    Apellido TEXT NOT NULL,
+    Email TEXT UNIQUE
+);</code></pre>
+
+<h4>Tabla Notas (con Claves Foráneas)</h4>
+<p>SQLite usa <code>REAL</code> para números con decimales y <code>TEXT</code> para fechas.</p>
+<pre><code>CREATE TABLE Notas (
+    ID_Nota INTEGER PRIMARY KEY AUTOINCREMENT,
+    ID_Alumno INTEGER NOT NULL,
+    ID_Materia INTEGER NOT NULL,
+    ID_Docente INTEGER NOT NULL,
+    Calificacion REAL NOT NULL,
+    Fecha_Evaluacion TEXT NOT NULL,
+    FOREIGN KEY (ID_Alumno) REFERENCES Alumnos(ID_Alumno),
+    FOREIGN KEY (ID_Materia) REFERENCES Materias(ID_Materia),
+    FOREIGN KEY (ID_Docente) REFERENCES Docentes(ID_Docente)
+);</code></pre>
+
+<h3>Inserción de Datos con <code>INSERT INTO</code></h3>
+<p>La inserción de datos es estándar y funciona de la misma manera.</p>
+<pre><code>-- Insertar Alumnos
+INSERT INTO Alumnos (Nombre, Apellido, Fecha_Nacimiento, Email) VALUES
+('Juan', 'Pérez', '2005-03-15', 'juan.perez@email.com'),
+('María', 'Gómez', '2004-11-20', 'maria.gomez@email.com');
+
+-- Insertar Materias
+INSERT INTO Materias (Nombre_Materia, Creditos) VALUES
+('Matemáticas', 5),
+('Historia', 4);
+
+-- Insertar Docentes
+INSERT INTO Docentes (Nombre, Apellido, Email) VALUES
+('Laura', 'Fernández', 'laura.fernandez@email.com'),
+('Pedro', 'Martínez', 'pedro.martinez@email.com');
+
+-- Insertar Notas
+INSERT INTO Notas (ID_Alumno, ID_Materia, ID_Docente, Calificacion, Fecha_Evaluacion) VALUES
+(1, 1, 1, 8.50, '2024-05-10'),
+(2, 1, 1, 9.25, '2024-05-10');</code></pre>
+<button class="quiz-start-btn" data-module-index="1">Iniciar Test del Módulo 2</button>

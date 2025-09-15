@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Interactivo de Bases de Datos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-root">
+        <!-- Vista del Menú Principal -->
+        <div id="menu-view">
+            <header id="menu-header">
+                <h1>Curso Interactivo de Bases de Datos</h1>
+                <p>Selecciona un módulo para comenzar tu aprendizaje</p>
+                <p class="course-info">Materia: Prácticas Profesionalizantes | Curso: 6to A | Profesor: Castellano Fernando David</p>
+            </header>
+            <div id="module-grid">
+                <!-- Los paneles de los módulos se generarán aquí -->
+            </div>
+        </div>
+
+        <!-- Vista del Curso (inicialmente oculta) -->
+        <div id="course-view" class="hidden">
+            <nav id="course-header">
+                <button id="back-to-menu-btn">&larr; Volver al Menú</button>
+                <div id="progress-container">
+                    <div id="progress-bar"></div>
+                    <p id="progress-text">Progreso: 0%</p>
+                </div>
+            </nav>
+            <main id="main-content">
+                <div id="content-area">
+                    <!-- El contenido del módulo se cargará aquí -->
+                </div>
+                <div id="quiz-container" class="hidden">
+                    <!-- El test de autoevaluación se cargará aquí -->
+                </div>
+                <div id="pagination">
+                    <button id="prev-btn" class="hidden">Anterior</button>
+                    <button id="next-btn">Siguiente</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
